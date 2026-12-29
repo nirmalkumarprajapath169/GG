@@ -19,12 +19,14 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 BASE=Path(__file__).resolve().parents[1]
-DATA=BASE/'dataset'/'samples.jsonl'; MODEL=BASE/'trained_models'/'gesture_model.joblib'; METRICS=BASE/'trained_models'/'metrics.json'
+DATA_ROOT=Path(os.getenv('GESTUREGROOVE_DATA_DIR',str(BASE)))
+DATA=DATA_ROOT/'dataset'/'samples.jsonl'; MODEL=DATA_ROOT/'trained_models'/'gesture_model.joblib'; METRICS=DATA_ROOT/'trained_models'/'metrics.json'
 DATA.parent.mkdir(parents=True,exist_ok=True); MODEL.parent.mkdir(parents=True,exist_ok=True)
 LABELS={'OPEN_PALM','THUMBS_UP','TWO_FINGERS','SWIPE_LEFT','SWIPE_RIGHT','PINCH'}
 app=FastAPI(title='GestureGroove API',version='1.0.0',description='Custom hand gesture dataset, training, and inference API.')
 origins=os.getenv('CORS_ORIGINS','http://localhost:5173,http://127.0.0.1:5173').split(',')
-app.add_middleware(CORSMiddleware,allow_origins=[x.strip() for x in origins],allow_credentials=False,allow_methods=['*'],allow_headers=['*'])
+origins=[('https://'+x.strip() if '://' not in x.strip() else x.strip()) for x in origins if x.strip()]
+app.add_middleware(CORSMiddleware,allow_origins=origins,allow_credentials=False,allow_methods=['*'],allow_headers=['*'])
 
 class SampleIn(BaseModel):
     label:str

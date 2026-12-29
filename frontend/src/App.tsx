@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Activity,ArrowLeft,ArrowRight,Camera,Check,ChevronDown,CircleHelp,Disc3,ExternalLink,Heart,Home,Library,LoaderCircle,Menu,Mic2,Music2,Pause,Play,Radio,Settings,SkipBack,SkipForward,Sparkles,Square,Target,Trash2,Unplug,Video, WandSparkles, X} from 'lucide-react';
 import {FilesetResolver,HandLandmarker} from '@mediapipe/tasks-vision';
 
-const API=import.meta.env.VITE_API_URL||'http://localhost:8000'; const CLIENT=import.meta.env.VITE_SPOTIFY_CLIENT_ID||''; const REDIRECT=import.meta.env.VITE_SPOTIFY_REDIRECT_URI||'http://127.0.0.1:5173';
+const rawApi=import.meta.env.VITE_API_URL||'http://localhost:8000'; const API=rawApi.startsWith('http://')||rawApi.startsWith('https://')?rawApi:`https://${rawApi}`; const CLIENT=import.meta.env.VITE_SPOTIFY_CLIENT_ID||''; const REDIRECT=import.meta.env.VITE_SPOTIFY_REDIRECT_URI||'http://127.0.0.1:5173';
 const labels=['OPEN_PALM','THUMBS_UP','TWO_FINGERS','SWIPE_LEFT','SWIPE_RIGHT','PINCH']; const actions:Record<string,string>={OPEN_PALM:'Play / pause',THUMBS_UP:'Save track',TWO_FINGERS:'Next track',SWIPE_LEFT:'Previous track',SWIPE_RIGHT:'Next track',PINCH:'Mute toggle*'};
 type Page='Home'|'Studio'|'Dataset lab'|'Model training'|'Settings'; type Pt={x:number,y:number,z:number}; type Track={name:string,artists?:{name:string}[],album?:{images?:{url:string}[]},duration_ms?:number,uri?:string};
 function App(){

@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: gesturegroove-api
+    runtime: python
+    region: oregon
+    plan: starter
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: gesturegroove-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: GESTUREGROOVE_DATA_DIR
+        value: /var/data
+      - key: CORS_ORIGINS
+        fromService:
+          type: web
+          name: gesturegroove-web
+          property: host
+
+  - type: web
+    name: gesturegroove-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: gesturegroove-api
+          property: host
+      - key: VITE_SPOTIFY_CLIENT_ID
+        sync: false
+      - key: VITE_SPOTIFY_REDIRECT_URI
+        value: https://gesturegroove-web.onrender.com

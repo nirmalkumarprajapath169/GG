@@ -84,7 +84,11 @@ Spotify's Web API control commands target an active Spotify device. They do not 
 
 ## Deployment
 
-Serve the frontend over HTTPS and configure the exact HTTPS frontend origin as the Spotify Redirect URI. Set `VITE_API_URL` to the deployed API URL at frontend build time and set backend `CORS_ORIGINS` to the deployed frontend origin. Persist `backend/dataset/` and `backend/trained_models/` across restarts. Use a production ASGI server behind TLS termination, restrict CORS to your app domain, and apply authentication/rate limits before exposing dataset or training endpoints publicly. For a single-machine development environment, `docker compose up --build` starts both services; configure the Spotify Client ID through a local frontend env file as above.
+`render.yaml` defines a Render static frontend and FastAPI service. The API uses a 1 GB persistent disk at `/var/data` for samples and trained models. Render persistent disks require a paid web service; the Blueprint uses the Starter plan. The static frontend is configured to use `https://gesturegroove-web.onrender.com` as the Spotify redirect URI. If Render assigns a different frontend hostname, update `VITE_SPOTIFY_REDIRECT_URI` and register that exact URL in the Spotify Developer Dashboard before connecting an account. Render prompts for the Spotify Client ID when creating the Blueprint.
+
+To deploy, create a Blueprint in Render from this GitHub repository and select `render.yaml`. Review the paid backend and disk charges in Render before confirming service creation. After both services deploy, add the deployed frontend URL as a Spotify Redirect URI. Render builds the frontend with the API hostname and allows that hostname through backend CORS. The frontend must use HTTPS for camera access. The dataset and model files persist under the attached disk across restarts and deploys.
+
+The dataset and training endpoints currently do not require application login. Before using this as a shared public service, add user authentication and rate limits; CORS does not prevent non-browser clients from calling the API. For a single-machine development environment, `docker compose up --build` starts both services; configure the Spotify Client ID through a local frontend env file as above.
 
 ## Troubleshooting
 
