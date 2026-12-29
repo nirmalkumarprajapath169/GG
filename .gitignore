@@ -1,0 +1,12 @@
+node_modules/
+frontend/dist/
+frontend/.env.local
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/dataset/*.jsonl
+backend/trained_models/*.joblib
+backend/trained_models/metrics.json
+.env
+.DS_Store
+backend/**/__pycache__/
