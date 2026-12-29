@@ -10,3 +10,4 @@ backend/trained_models/metrics.json
 .env
 .DS_Store
 backend/**/__pycache__/
+frontend/tsconfig.tsbuildinfo
