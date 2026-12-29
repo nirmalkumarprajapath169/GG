@@ -9,6 +9,7 @@ import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
@@ -179,3 +180,9 @@ async def control(payload:dict[str,Any]):
 def get_metrics():
     if not METRICS.exists(): raise HTTPException(404,'No training metrics available.')
     return json.loads(METRICS.read_text(encoding='utf8'))
+
+# Railway's single-service deployment serves the compiled React app from FastAPI.
+# API routes above take precedence; the HTML mount serves the SPA at `/`.
+STATIC_DIR=Path(__file__).resolve().parents[1]/'static'
+if (STATIC_DIR/'index.html').exists():
+    app.mount('/',StaticFiles(directory=STATIC_DIR,html=True),name='frontend')

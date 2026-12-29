@@ -90,6 +90,10 @@ To deploy, create a Blueprint in Render from this GitHub repository and select `
 
 The dataset and training endpoints currently do not require application login. Before using this as a shared public service, add user authentication and rate limits; CORS does not prevent non-browser clients from calling the API. For a single-machine development environment, `docker compose up --build` starts both services; configure the Spotify Client ID through a local frontend env file as above.
 
+### Railway alternative
+
+The root `Dockerfile` builds the React frontend and FastAPI backend into one service. Set `VITE_SPOTIFY_CLIENT_ID` as a Railway build variable, mount one Railway volume at `/data`, and set `GESTUREGROOVE_DATA_DIR=/data`. Add the resulting Railway public URL as the Spotify Redirect URI; if `VITE_SPOTIFY_REDIRECT_URI` is unset, the app uses its own public origin. Railway's free plan currently includes a 0.5 GB volume and $5/month of usage credit; the service sleeps while idle and wakes on request. Review account usage limits before deployment.
+
 ## Troubleshooting
 
 - **Camera denied:** allow camera permission for localhost/HTTPS, then reload or restart the camera.
