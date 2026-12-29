@@ -3,18 +3,12 @@ services:
     name: gesturegroove-api
     runtime: python
     region: oregon
-    plan: starter
+    plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
-    disk:
-      name: gesturegroove-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
-      - key: GESTUREGROOVE_DATA_DIR
-        value: /var/data
       - key: CORS_ORIGINS
         fromService:
           type: web
